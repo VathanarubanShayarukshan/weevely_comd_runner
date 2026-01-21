@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>No-Lib JS Runner</title>
+  <style>
+    body { font-family: sans-serif; background: #1a1a1a; color: #fff; padding: 20px; }
+    .card { background: #252525; padding: 20px; border-radius: 8px; border: 1px solid #444; max-width: 500px; margin: auto; }
+    input { width: 100%; padding: 10px; margin: 10px 0; background: #333; color: #fff; border: 1px solid #555; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    pre { background: #000; padding: 10px; border: 1px solid #00ff00; color: #00ff00; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h3>📦 Pure Node Runner</h3>
+  <input id="path" placeholder="URL or Local path" value="./runner.js">
+  <input type="password" id="pass" placeholder="Password">
+  <input id="cmd" placeholder="Command (e.g. dir)">
+  <button onclick="execute()">RUN</button>
+  <pre id="out">Console...</pre>
+</div>
+
+<script>
+async function execute() {
+  const out = document.getElementById("out");
+  out.innerText = "Running...";
+  try {
+    const res = await fetch("/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        filePath: document.getElementById("path").value,
+        password: document.getElementById("pass").value,
+        command: document.getElementById("cmd").value
+      })
+    });
+    const data = await res.json();
+    out.innerText = data.output;
+  } catch (e) {
+    out.innerText = "Error: " + e.message;
+  }
+}
+</script>
+</body>
+</html>
